@@ -648,14 +648,14 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
       </div>
       <div class="panel glass read">
         <div class="octfig">
-          <span class="tag" data-l="en">Oct 2026 · prop firms + the model</span><span class="tag" data-l="fr">Oct. 2026 · prop firms + le modèle</span>
+          <span class="tag" data-l="en">Nov 2026 · prop firms + the model</span><span class="tag" data-l="fr">Nov. 2026 · prop firms + le modèle</span>
           <b id="oct2">–</b>
           <span data-l="en">in prop payouts, in one month</span><span data-l="fr">de payouts prop, en un mois</span>
         </div>
         <p class="big" data-l="en">Same trader, same strategy. What changed in October: risk sized to each account's state, every rule priced in.</p>
         <p class="big" data-l="fr">Même trader, même stratégie. Ce qui a changé en octobre : un risque adapté à l'état de chaque compte, chaque règle prise en compte.</p>
-        <p data-l="en">One month with the model so far: an early result, not a proven effect.</p>
-        <p data-l="fr">Un seul mois avec le modèle pour l'instant : un premier résultat, pas un effet prouvé.</p>
+        <p data-l="en">Two months with the model so far: an early result, not a proven effect.</p>
+        <p data-l="fr">Deux mois avec le modèle pour l'instant : un premier résultat, pas un effet prouvé.</p>
         
         
       </div>
@@ -2355,7 +2355,7 @@ var TESTIMONIALS = [];
     set('h-mtot', months[prevM] ? fmt(months[prevM]) : '–');
     set('h-mlab', day(prevM + '-15', { month: 'long', year: 'numeric' }) + ' · ' + prevN + ' payout' + (prevN === 1 ? '' : 's'));
     set('h-last', list.length ? T('Latest: ', 'Dernier : ') + fmt(list[0].amount) + ', ' + day(list[0].date) : '–');
-    set('oct2', fmt(oct));
+    set('oct2', fmt(months['2026-11'] || 0));
     // Payout stats.
     set('spent', '~' + fmt(SPENT));
     var kept = total - purdia * 0.1, net = Math.round(kept / SPENT * 100);
