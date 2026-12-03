@@ -341,9 +341,11 @@ h2 .sep { color: rgba(196, 179, 255, .45); -webkit-text-fill-color: rgba(196, 17
 .chart .target { fill: var(--blue); }
 .chart .dash { stroke: var(--ink2); stroke-width: 1.5; stroke-dasharray: 5 5; }
 .chart .dot { fill: #fff; stroke: #8b6cff; stroke-width: 4; }
+.chart .halo { fill: #8b6cff; opacity: .22; }
+.chart .curve, .chart .dash { stroke-linecap: round; }
 .chart text { fill: var(--ink2); font: 600 15px var(--font); }
 .chart text.small { fill: var(--muted); font-size: 13.5px; font-weight: 500; }
-.chart text.lb { font-weight: 800; }
+.chart text.cl { font-weight: 800; }   /* 03/12 : « lb » masquait ces étiquettes (classe de la visionneuse) */
 .chart text.r { fill: var(--rose); } .chart text.g { fill: var(--blue); } .chart text.v { fill: var(--violet); }
 .stages { display: grid; gap: 0; position: relative; }
 .stages > div { display: grid; grid-template-columns: 22px 1fr; gap: 2px 14px; padding: 12px 0; position: relative; }
@@ -705,16 +707,17 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
             <linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#4f9dff"/></linearGradient>
             <linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b6cff" stop-opacity=".35"/><stop offset="1" stop-color="#8b6cff" stop-opacity="0"/></linearGradient>
           </defs>
-          <path class="area" d="M50 200 C 210 192, 360 140, 520 50 L520 200 Z"/>
+          <path class="area" d="M50 200 C 230 197, 385 148, 520 50 L520 200 Z"/>
           <line class="ax" x1="50" y1="200" x2="520" y2="200"/>
-          <path class="curve" d="M50 200 C 210 192, 360 140, 520 50"/>
+          <line class="dash" x1="348.08" y1="200" x2="348.08" y2="155.27"/>
+          <path class="curve" d="M50 200 C 230 197, 385 148, 520 50"/>
           <rect class="floor" x="44" y="190" width="12" height="20" rx="3"/>
           <rect class="target" x="514" y="190" width="12" height="20" rx="3"/>
-          <line class="dash" x1="330" y1="200" x2="330" y2="152"/>
-          <circle class="dot" cx="330" cy="152" r="8"/>
-          <text class="lb r" x="50" y="232" text-anchor="start" data-l="en">Floor</text><text class="lb r" x="50" y="232" text-anchor="start" data-l="fr">Plancher</text>
-          <text class="lb g" x="526" y="232" text-anchor="end" data-l="en">Target / payout</text><text class="lb g" x="526" y="232" text-anchor="end" data-l="fr">Objectif / payout</text>
-          <text class="v lb" x="318" y="130" text-anchor="end" data-l="en">your account today</text><text class="v lb" x="318" y="130" text-anchor="end" data-l="fr">ton compte aujourd'hui</text>
+          <circle class="halo" cx="348.08" cy="144.27" r="17"/>
+          <circle class="dot" cx="348.08" cy="144.27" r="7.5"/>
+          <text class="cl r" x="50" y="232" text-anchor="start" data-l="en">Floor</text><text class="cl r" x="50" y="232" text-anchor="start" data-l="fr">Plancher</text>
+          <text class="cl g" x="526" y="232" text-anchor="end" data-l="en">Target / payout</text><text class="cl g" x="526" y="232" text-anchor="end" data-l="fr">Objectif / payout</text>
+          <text class="v cl" x="328.08" y="130.27" text-anchor="end" data-l="en">your account today</text><text class="v cl" x="328.08" y="130.27" text-anchor="end" data-l="fr">ton compte aujourd'hui</text>
           <text x="60" y="40" data-l="en">Expected value (EV)</text><text x="60" y="40" data-l="fr">Espérance de gain (EV)</text>
           <text class="small" x="60" y="62" data-l="en">what the account is worth right now, in $</text><text class="small" x="60" y="62" data-l="fr">ce que vaut le compte maintenant, en $</text>
         </svg>
