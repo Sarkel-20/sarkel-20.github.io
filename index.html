@@ -2460,11 +2460,15 @@ var TESTIMONIALS = [];
   var day = function (d, o) { return new Date(d + 'T12:00:00').toLocaleDateString(loc(), o || { month: 'short', day: 'numeric', year: 'numeric' }); };
 
   var list = PAYOUTS.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-  var total = 0, purdia = 0, months = {}, pre = 0, oct = 0;
+  // 03/12 : two firms issue certificates BEFORE their 10% profit split (Purdia, Lucid): every total and monthly sum counts my 90%
+  // once; the certificates keep their own amount. Vest certificates are already after its split: counted as shown.
+  var SPLIT = { Purdia: 0.9, Lucid: 0.9 };
+  var mine = function (p) { return p.amount * (SPLIT[p.firm] || 1); };
+  var total = 0, months = {}, pre = 0, oct = 0;
   list.forEach(function (p) {
-    total += p.amount; if (p.firm === 'Purdia' || p.firm === 'Lucid') purdia += p.amount; // 90% split firms
-    var m = p.date.slice(0, 7); months[m] = (months[m] || 0) + p.amount;
-    if (m < '2026-10') pre += p.amount; else if (m === '2026-10') oct += p.amount;
+    var v = mine(p); total += v;
+    var m = p.date.slice(0, 7); months[m] = (months[m] || 0) + v;
+    if (m < '2026-10') pre += v; else if (m === '2026-10') oct += v;
   });
   var first = list.length ? list[list.length - 1].date : null;
   // Months from the first payout month to September 2026, inclusive (the "no model" period).
@@ -2502,11 +2506,10 @@ var TESTIMONIALS = [];
     set('oct2', fmt(months['2026-11'] || 0));
     // Payout stats.
     set('spent', '~' + fmt(SPENT));
-    var kept = total - purdia * 0.1, net = Math.round(kept / SPENT * 100);
-    // No firm names on the page. The totals are certificate amounts; two firms keep a 10% split, given here so nothing reads as hidden.
+    // No firm names on the page. Totals are after the 10% split of two firms (their certificates show the amount before it).
     set('netline', T(
-      'How to read the totals: certificate amounts, after eval fees. Two firms keep a 10% profit split: after it, about ' + fmtK(kept) + ', +' + net + '% on eval spend.',
-      'Comment lire les totaux : montants des certificats, après frais d\'éval. Deux firmes gardent 10 % des gains : après ce partage, environ ' + fmtK(kept) + ', +' + net + ' % sur les évals.'));
+      'How to read the totals: what I kept, after eval fees. Two firms keep a 10% profit split and their certificates show the amount before it: every total and monthly sum here counts only my 90%.',
+      'Comment lire les totaux : ce que j\'ai gardé, après frais d\'éval. Deux firmes gardent 10 % des gains et leurs certificats affichent le montant avant ce partage : chaque total et chaque somme mensuelle ici ne compte que mes 90 %.'));
     // Monthly bars, every month since the first payout; the model months are highlighted.
     var narrow = window.matchMedia('(max-width: 600px)').matches;
     $('mchart').innerHTML = mkeys.map(function (k) {
