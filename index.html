@@ -2556,7 +2556,7 @@ var TESTIMONIALS = [];
   var first = list.length ? list[list.length - 1].date : null;
   // Months from the first payout month to September 2026, inclusive (the "no model" period).
   var preMonths = first ? (2026 - +first.slice(0, 4)) * 12 + 9 - +first.slice(5, 7) + 1 : 1;
-  var SPENT = 9061, MODEL = '2026-10';   // 05/11 : + 1 425 $ d'évals Vest (100 × 14,25 $)
+  var SPENT = 12041, MODEL = '2026-10';   // 05/11 : + 1 425 $ d'évals Vest (100 × 14,25 $)
   // Certificates paid the same day for the same amount come from separate accounts.
   var same = {}; list.forEach(function (p) { var k = p.date + '|' + p.amount; same[k] = (same[k] || 0) + 1; });
   var big = list.slice().sort(function (a, b) { return b.amount - a.amount || (a.date < b.date ? 1 : -1); });
