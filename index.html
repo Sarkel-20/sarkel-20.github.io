@@ -545,6 +545,18 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
 .trade .meta p, .card p, .card li, .node p, .panel p { font-size: 15.5px; color: #ece8f7; }
 .wt p, .step p, .how span, .hiw span, .item, .stages span, .bignums > div > span, .stat > span, .proof .meta span, .cmp-row .s, .octfig > span:not(.tag) { font-size: 15.5px; color: #e2ddf0; }
 .strip > div > span, .pc-stats span, .pc-row span { font-size: 14.5px; color: #e2ddf0; }
+
+/* v14 (14/12): page centred on the payouts card */
+.hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: clamp(28px, 4vw, 48px); padding-top: clamp(32px, 4.5vw, 64px); }
+.hero-main { align-items: center; width: 100%; max-width: 860px; }
+.hero-main .pill { align-self: center; }
+.hero h1 { font-size: clamp(34px, 4.4vw, 54px); }
+.hero .lede { margin: 0 auto; }
+.hero .cta-row { justify-content: center; }
+.proofcard-wrap { width: 100%; max-width: 640px; text-align: left; }
+.certs-h .more-btn { margin: 0 0 0 auto; padding: 9px 18px; font-size: 14px; }
+.proof .meta .acc { white-space: normal; }
+.certs-h { scroll-margin-top: 76px; }
 </style>
 </head>
 <body>
@@ -564,8 +576,6 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
     <a href="#payouts">Payouts</a>
     <a href="#method"><span data-l="en">Method</span><span data-l="fr">Méthode</span></a>
     <a href="#work">Coaching</a>
-    <a href="#about"><span data-l="en">About</span><span data-l="fr">Parcours</span></a>
-    <a href="#trades">Trading</a>
     <a href="#tools"><span data-l="en">Tools</span><span data-l="fr">Outils</span></a>
   </nav>
   <button class="tb-btn icon" id="lang" type="button" aria-label="Language">FR</button>
@@ -577,8 +587,6 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
       <a href="#payouts">Payouts <small><span class="n-count">–</span> <span data-l="en">certificates</span><span data-l="fr">certificats</span></small></a>
       <a href="#method"><span data-l="en">My method</span><span data-l="fr">Ma méthode</span></a>
       <a href="#work"><span data-l="en">Work with me</span><span data-l="fr">Travailler avec moi</span> <small>1:1</small></a>
-      <a href="#about"><span data-l="en">About me</span><span data-l="fr">Qui suis-je</span></a>
-      <a href="#trades">Trading <small data-l="en">charts</small><small data-l="fr">graphiques</small></a>
       <a href="#testimonials" class="testi-link" hidden><span data-l="en">Testimonials</span><span data-l="fr">Témoignages</span></a>
       <a href="#tools"><span data-l="en">Free tools</span><span data-l="fr">Outils gratuits</span></a>
       <a href="calculator/"><span data-l="en">Calculator</span><span data-l="fr">Calculateur</span> <small>↗</small></a>
@@ -592,18 +600,13 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
   <header id="top" class="hero">
     <div class="hero-main">
       <span class="pill"><i></i>@Sarkel20 · NQ futures</span>
-      <h1><span data-l="en">I do the math on prop firm rules.</span><span data-l="fr">Je modélise les prop firms avec des maths.</span></h1>
-      <p class="lede" data-l="en">A lot of traders don't fail prop firms for lack of a strategy: the rules beat them first. I built Payout Solver, a model of every rule that decides whether you get paid, and I trade my own prop accounts with it.</p>
-      <p class="lede" data-l="fr">Beaucoup de traders ne ratent pas les prop firms par manque de stratégie : ce sont les règles qui les battent d'abord. J'ai construit Payout Solver, un modèle de toutes les règles qui décident si tu es payé, et je trade mes propres comptes prop avec.</p>
+      <h1><span data-l="en">My prop firm payouts. Every certificate, on this page.</span><span data-l="fr">Mes payouts prop firms. Tous les certificats, sur cette page.</span></h1>
+      <p class="lede" data-l="en">I trade prop firm accounts with a model of their rules. No promises here, only what the firms actually paid me.</p>
+      <p class="lede" data-l="fr">Je trade des comptes prop firms avec un modèle de leurs règles. Aucune promesse ici, seulement ce que les firmes m'ont vraiment payé.</p>
       <div class="cta-row">
         <a class="btn primary" href="calculator/"><span data-l="en">Check your eval odds</span><span data-l="fr">Calcule tes chances en éval</span><svg class="ar"><use href="#ar"/></svg></a>
         <a class="btn x" href="https://x.com/messages/compose?recipient_id=1577750859391328256" data-goatcounter-click="dm-hero" target="_blank" rel="noopener"><span data-l="en">DM me</span><span data-l="fr">M'écrire</span></a>
         <a class="btn ghost" href="https://x.com/Sarkel20" data-goatcounter-click="follow-hero" target="_blank" rel="noopener"><svg class="xlogo"><use href="#x"/></svg><span data-l="en">Follow @Sarkel20</span><span data-l="fr">Suivre @Sarkel20</span></a>
-      </div>
-      <div class="strip">
-        <div><b><span data-l="en">190B+</span><span data-l="fr">190 Md+</span></b><span data-l="en">simulated account paths</span><span data-l="fr">trajectoires simulées</span></div>
-        <div><b>28</b><span data-l="en">prop firms, rule by rule</span><span data-l="fr">prop firms, règle par règle</span></div>
-        <div><b>81</b><span data-l="en">account plans</span><span data-l="fr">plans de compte</span></div>
       </div>
     </div>
 
@@ -614,13 +617,13 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
           <span class="pc-lab" data-l="en">Prop firm payouts</span><span class="pc-lab" data-l="fr">Payouts prop firms</span>
           <span class="pc-live"><i></i><span data-l="en">Updated with every payout</span><span data-l="fr">Mis à jour à chaque payout</span></span>
         </div>
-        <div class="pc-total"><b id="h-total">–</b><span data-l="en">in prop firm payouts, after eval fees</span><span data-l="fr">de payouts prop firms, après frais d'éval</span></div>
+        <div class="pc-total"><b id="h-total">–</b><span data-l="en">in prop firm payouts received</span><span data-l="fr">de payouts prop firms reçus</span></div>
         <div class="spark" id="spark" aria-hidden="true"></div>
         <div class="spark-l" id="spark-l"></div>
         <div class="pc-stats">
           <div><b id="spent">–</b><span data-l="en">spent on evals</span><span data-l="fr">dépensés en évals</span></div>
           <div><b id="h-count">–</b><span data-l="en">payout certificates</span><span data-l="fr">certificats de payout</span></div>
-          <div><b id="h-mult">–</b><span data-l="en">return on eval spend</span><span data-l="fr">rendement sur les évals</span></div>
+          <div><b id="h-mult">–</b><span data-l="en">payouts ÷ eval spend</span><span data-l="fr">payouts ÷ frais d'évals</span></div>
         </div>
         <div class="pc-list">
           <h4 data-l="en">Last month</h4><h4 data-l="fr">Le mois dernier</h4>
@@ -666,9 +669,9 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
     <div class="certs-h">
       <h3><span data-l="en">Certificates</span><span data-l="fr">Certificats</span></h3>
       <span class="note" data-l="en">Largest first. Click to enlarge.</span><span class="note" data-l="fr">Les plus gros d'abord. Clique pour agrandir.</span>
+      <button class="more-btn" id="more" type="button"></button>
     </div>
     <div class="proofs" id="proofs"></div>
-    <button class="more-btn" id="more" type="button"></button>
   </section>
 
   <!-- METHOD -->
@@ -679,13 +682,6 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
     <div class="thesis glass">
       <div class="big" data-l="en">At a prop firm, <em>the rules decide who gets paid.</em></div>
       <div class="big" data-l="fr">En prop firm, <em>ce sont les règles qui décident qui est payé.</em></div>
-      <div class="vs">
-        <div class="box no"><span class="mk">✗</span><div><b data-l="en">Not an equity curve</b><b data-l="fr">Pas la plus belle courbe de P&amp;L</b><span data-l="en">A nice curve can still hit the floor before payday.</span><span data-l="fr">Une jolie courbe peut quand même toucher le plancher avant le payout.</span></div></div>
-        <div class="arrow"><svg><use href="#ar"/></svg></div>
-        <div class="box yes"><span class="mk">✓</span><div><b data-l="en">The odds and the speed of getting paid</b><b data-l="fr">Être payé, le plus souvent et le plus vite possible</b><span data-l="en">Pass, survive, withdraw, repeat.</span><span data-l="fr">Passer, survivre, retirer, recommencer.</span></div></div>
-        <div class="arrow"><svg><use href="#ar"/></svg></div>
-        <div class="box eq"><div><b data-l="en">ROI + EV per day</b><b data-l="fr">ROI + EV par jour</b><span data-l="en">return on fees, expected $ per trading day, net</span><span data-l="fr">retour sur les frais, gain espéré par jour de trading, net</span></div></div>
-      </div>
     </div>
 
     <div class="bento">
@@ -699,43 +695,6 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
           <div class="step"><span class="n">4</span><span class="lab">ROI · EV</span><h4 data-l="en">The whole chain</h4><h4 data-l="fr">Toute la chaîne</h4><p data-l="en">Every fee counted. Plans ranked by ROI and expected $ per day.</p><p data-l="fr">Tous les frais comptés. Plans classés par ROI et gain espéré par jour.</p></div>
         </div>
       </div>
-
-      <div class="tile glass chart s7">
-        <h3><span data-l="en">An account is an option</span><span data-l="fr">Un compte est une option</span></h3>
-        <svg viewBox="0 0 560 250" role="img" aria-label="Expected value of a prop account, rising from zero at the floor to its highest at the target">
-          <defs>
-            <linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#4f9dff"/></linearGradient>
-            <linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b6cff" stop-opacity=".35"/><stop offset="1" stop-color="#8b6cff" stop-opacity="0"/></linearGradient>
-          </defs>
-          <path class="area" d="M50 200 C 230 197, 385 148, 520 50 L520 200 Z"/>
-          <line class="ax" x1="50" y1="200" x2="520" y2="200"/>
-          <line class="dash" x1="348.08" y1="200" x2="348.08" y2="155.27"/>
-          <path class="curve" d="M50 200 C 230 197, 385 148, 520 50"/>
-          <rect class="floor" x="44" y="190" width="12" height="20" rx="3"/>
-          <rect class="target" x="514" y="190" width="12" height="20" rx="3"/>
-          <circle class="halo" cx="348.08" cy="144.27" r="17"/>
-          <circle class="dot" cx="348.08" cy="144.27" r="7.5"/>
-          <text class="cl r" x="50" y="232" text-anchor="start" data-l="en">Floor</text><text class="cl r" x="50" y="232" text-anchor="start" data-l="fr">Plancher</text>
-          <text class="cl g" x="526" y="232" text-anchor="end" data-l="en">Target / payout</text><text class="cl g" x="526" y="232" text-anchor="end" data-l="fr">Objectif / payout</text>
-          <text class="v cl" x="328.08" y="130.27" text-anchor="end" data-l="en">your account today</text><text class="v cl" x="328.08" y="130.27" text-anchor="end" data-l="fr">ton compte aujourd'hui</text>
-          <text x="60" y="40" data-l="en">Expected value (EV)</text><text x="60" y="40" data-l="fr">Espérance de gain (EV)</text>
-          <text class="small" x="60" y="62" data-l="en">what the account is worth right now, in $</text><text class="small" x="60" y="62" data-l="fr">ce que vaut le compte maintenant, en $</text>
-        </svg>
-        <p class="note" data-l="en">A small fee buys the right to trade the firm's money. That right has a value, even at zero skill and even after a payout.</p>
-        <p class="note" data-l="fr">Un petit ticket achète le droit de trader l'argent de la firme. Ce droit a une valeur, même sans talent et même après un payout.</p>
-      </div>
-
-      <div class="tile glass s5">
-        <h3><span data-l="en">Eval and funded are two different games</span><span data-l="fr">Éval et financé : deux jeux différents</span></h3>
-        <div class="stages">
-          <div><b data-l="en">Eval</b><b data-l="fr">Éval</b><span data-l="en">Pass the eval at the lowest cost per pass.</span><span data-l="fr">Passer l'éval au plus bas coût par passage.</span></div>
-          <div><b data-l="en">Funded</b><b data-l="fr">Financé</b><span data-l="en">Take cash out before the floor catches you.</span><span data-l="fr">Sortir du cash avant que le plancher te rattrape.</span></div>
-          <div><b data-l="en">After each payout</b><b data-l="fr">Après chaque payout</b><span data-l="en">The account changes, so the right risk changes too.</span><span data-l="fr">Le compte change, donc le bon risque change aussi.</span></div>
-        </div>
-        <p class="note" style="margin-top:auto" data-l="en">Different objective at each stage, different optimal risk.</p>
-        <p class="note" style="margin-top:auto" data-l="fr">Un objectif différent à chaque étape, un risque optimal différent.</p>
-      </div>
-
 
       <div class="card glass princ s12">
         <span class="tag" data-l="en">Principles</span><span class="tag" data-l="fr">Principes</span>
@@ -835,50 +794,6 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
     <p class="note" style="margin-top:14px" data-l="fr">De la formation sur les règles des prop firms et les maths du risque. Pas de conseil financier, pas de signaux, pas de copie de trades.</p>
   </section>
 
-
-  <!-- ABOUT -->
-  <section id="about" class="sec">
-    <div class="sh">
-      <h2><span data-l="en"><span class="k">Background</span><span class="sep">·</span>About me</span><span data-l="fr"><span class="k">Parcours</span><span class="sep">·</span>Qui suis-je</span></h2>
-    </div>
-    <div class="about">
-      <div class="bio">
-        <p data-l="en"><b>I'm Sarkel. I trade NQ futures for a living, on my own capital.</b> Prop firms were a side income, until I noticed that a lot of traders don't fail them for lack of a strategy: the rules beat them first. So I put the rules into a model, and I now trade my prop accounts with it.</p>
-        <p data-l="fr"><b>Moi, c'est Sarkel. Je vis du trading du NQ futures, sur mon propre capital.</b> Les prop firms étaient un revenu d'appoint, jusqu'à ce que je remarque qu'un tas de traders ne les ratent pas par manque de stratégie : ce sont les règles qui les battent d'abord. Alors j'ai mis les règles dans un modèle, et je trade désormais mes comptes prop avec.</p>
-        <p data-l="en">I started this site to show the results in public, one payout at a time, and to help a few traders get paid more often, with numbers instead of guesswork.</p>
-        <p data-l="fr">J'ai lancé ce site pour montrer les résultats en public, payout après payout, et pour aider quelques traders à être payés plus souvent, avec des chiffres plutôt qu'au feeling.</p>
-      </div>
-      <div class="degree glass"><span class="cap"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.2V16c0 1.7 3 3.5 6.8 3.5s6.8-1.8 6.8-3.5v-3.8L12 16l-6.8-3.8z"/></svg></span><div><b data-l="en">Master's degree in finance and maths</b><b data-l="fr">Master en finance et maths</b><span data-l="en">Banking experience · 6+ years of trading</span><span data-l="fr">Expérience en banque · plus de 6 ans de trading</span></div></div>
-    </div>
-    <h3 class="tl-h"><span data-l="en">My path</span><span data-l="fr">Mon parcours</span></h3>
-    <div class="timeline">
-      <div class="tl"><b data-l="en">During my studies</b><b data-l="fr">Pendant mes études</b><span data-l="en">6 years of trading on the side, while studying finance and maths.</span><span data-l="fr">6 ans de trading à côté, en étudiant la finance et les maths.</span></div>
-      <div class="tl"><b data-l="en">2025 · Full-time</b><b data-l="fr">2025 · Plein temps</b><span data-l="en">Right out of school, full-time on NQ futures, made possible by 6+ years of trading and growing my live account.</span><span data-l="fr">Dès la fin de mes études, à plein temps sur le NQ futures, rendu possible par plus de 6 ans à trader et faire grandir mon compte live.</span></div>
-      <div class="tl now"><b data-l="en">Oct 2026 · The model</b><b data-l="fr">Oct. 2026 · Le modèle</b><span data-l="en">Before: prop firms as a side income. Now: traded optimally with the model.</span><span data-l="fr">Avant : les prop firms en revenu d'appoint. Désormais : tradées de façon optimale avec le modèle.</span></div>
-    </div>
-  </section>
-
-  <!-- TRADES -->
-  <section id="trades" class="sec">
-    <div class="trades-h">
-      <div class="sh">
-        <h2><span data-l="en"><span class="k">My trading</span><span class="sep">·</span>How I read NQ</span><span data-l="fr"><span class="k">Mon trading</span><span class="sep">·</span>Comment je lis le NQ</span></h2>
-        <p class="lead2"><span data-l="en">Options positioning for the levels, profiles for the map, order flow for the entry.</span><span data-l="fr">Le positionnement options pour les niveaux, les profils pour la carte, l'order flow pour l'entrée.</span></p>
-        <p class="sub" data-l="en">Posted on X as they happened, mistakes included.</p>
-        <p class="sub" data-l="fr">Postés sur X en direct, erreurs comprises.</p>
-      </div>
-      <div class="car-nav">
-        <button class="prev" id="car-prev" type="button" aria-label="Previous"><svg><use href="#ar"/></svg></button>
-        <button class="next" id="car-next" type="button" aria-label="Next"><svg><use href="#ar"/></svg></button>
-      </div>
-    </div>
-    <div class="track" id="track">
-      <div class="trade"><img src="trades/2026-11-02.jpg" width="1400" height="790" loading="lazy" alt="NQ TPO profiles by session with the composite profile, Nov 2, 2026"><div class="meta"><b data-l="en">Nov 2 · TPO profiles</b><b data-l="fr">2 nov. · profils TPO</b><p data-l="en">One profile per session and the multi-day composite on the right. Value areas and POCs give me the map before the open.</p><p data-l="fr">Un profil par séance et le composite multi-jours à droite. Zones de valeur et POC me donnent la carte avant l'ouverture.</p></div></div>
-      <div class="trade"><img src="trades/2026-10-30.jpg" width="1400" height="711" loading="lazy" alt="NQ 1-minute chart with large orders, Oct 30, 2026"><div class="meta"><b data-l="en">Oct 30 · what I look at</b><b data-l="fr">30 oct. · ce que je regarde</b><p data-l="en">1-minute NQ with the large orders printed on the tape. Options positioning gives me the levels, this decides the entry.</p><p data-l="fr">NQ en 1 minute avec les gros ordres imprimés au tape. Le positionnement options donne les niveaux, ceci décide l'entrée.</p></div></div>
-      <a class="trade" href="https://x.com/Sarkel20/status/2106088958622835104" target="_blank" rel="noopener"><img src="trades/2026-10-02.jpg" width="1400" height="927" loading="lazy" alt="NQ short, Oct 2, 2026"><div class="meta"><b data-l="en">Oct 2 · short, +53.75 pts</b><b data-l="fr">2 oct. · short, +53,75 pts</b><p data-l="en">Downtrend into VWAP and the previous week's high, absorption on the retest. Exited at the low-volume shelf, too early: trailing is still my weak spot.</p><p data-l="fr">Tendance baissière dans le VWAP et le plus haut de la semaine précédente, absorption sur le retest. Sortie sur le palier de faible volume, trop tôt : le trailing reste mon point faible.</p><span class="x" data-l="en">View the post on X ↗</span><span class="x" data-l="fr">Voir le post sur X ↗</span></div></a>
-      <a class="trade" href="https://x.com/Sarkel20/status/2105604567022915858" target="_blank" rel="noopener"><img src="trades/2026-10-01.jpg" width="1400" height="673" loading="lazy" alt="NQ short, Oct 1, 2026"><div class="meta"><b data-l="en">Oct 1 · short, zone to zone</b><b data-l="fr">1er oct. · short, de zone à zone</b><p data-l="en">Simple zone to zone with order flow on top. Exited too early on the dump: holding winners is what I'm working on.</p><p data-l="fr">Un simple zone à zone, avec l'order flow en confirmation. Sorti trop tôt sur la chute : laisser courir les gains, c'est ce que je travaille.</p><span class="x" data-l="en">View the post on X ↗</span><span class="x" data-l="fr">Voir le post sur X ↗</span></div></a>
-    </div>
-  </section>
 
   <section id="testimonials" class="sec" hidden>
     <div class="sh"><h2><span data-l="en">Testimonials</span><span data-l="fr">Témoignages</span></h2></div>
@@ -2749,14 +2664,13 @@ var TESTIMONIALS = [];
   if (first) { var y = +first.slice(0, 4), mo = +first.slice(5, 7); for (var g = 0; g < 240; g++) { var key = y + '-' + (mo < 10 ? '0' : '') + mo; mkeys.push(key); if (key >= lastM) break; if (++mo > 12) { mo = 1; y++; } } }
   var maxM = Math.max.apply(null, mkeys.map(function (k) { return months[k] || 0; }).concat([1]));
   var grid = $('proofs'), more = $('more'), open = false, counted = false;
-  var SHOWN = 4; // one row on desktop; the rest behind "Show all"
 
   // Hero fan: the three largest certificates.
   $('fan').innerHTML = big.slice(0, 3).map(function (p) { return '<img src="' + p.file + '" alt="" width="' + p.w + '" height="' + p.h + '">'; }).join('');
 
   var render = function () {
     var set = function (id, v) { $(id).textContent = v; };
-    var mult = '+' + Math.round(total / SPENT * 100) + ' %'.slice(lang() === 'fr' ? 0 : 1);
+    var mult = lang() === 'fr' ? '× ' + (total / SPENT).toFixed(1).replace('.', ',') : (total / SPENT).toFixed(1) + '×';
     if (counted) set('h-total', fmt(total));
     set('h-count', list.length); set('h-mult', mult);
     document.querySelectorAll('.n-count').forEach(function (el) { el.textContent = list.length; });
@@ -2775,8 +2689,8 @@ var TESTIMONIALS = [];
     set('spent', '~' + fmt(SPENT));
     // No firm names on the page. Totals are after the 10% split of two firms (their certificates show the amount before it).
     set('netline', T(
-      'How to read the totals: what I kept, after eval fees. Two firms keep a 10% profit split and their certificates show the amount before it: every total and monthly sum here counts only my 90%.',
-      'Comment lire les totaux : ce que j\'ai gardé, après frais d\'éval. Deux firmes gardent 10 % des gains et leurs certificats affichent le montant avant ce partage : chaque total et chaque somme mensuelle ici ne compte que mes 90 %.'));
+      'How to read the totals: payouts received, before eval fees (shown apart, on the card above). Two firms keep a 10% profit split and their certificates show the amount before it: every total and monthly sum here counts only my 90%.',
+      'Comment lire les totaux : payouts reçus, avant frais d\'éval (montrés à part, sur la carte ci-dessus). Deux firmes gardent 10 % des gains et leurs certificats affichent le montant avant ce partage : chaque total et chaque somme mensuelle ici ne compte que mes 90 %.'));
     // Monthly bars, every month since the first payout; the model months are highlighted.
     var narrow = window.matchMedia('(max-width: 600px)').matches;
     $('mchart').innerHTML = mkeys.map(function (k) {
@@ -2786,7 +2700,8 @@ var TESTIMONIALS = [];
         '<span class="ml">' + esc(day(k + '-15', { month: narrow ? 'narrow' : 'short' })) + '</span></div>';
     }).join('');
     // Certificates: largest first (newest first on ties); the link still opens the file without JS.
-    grid.innerHTML = (open ? big : big.slice(0, SHOWN)).map(function (p, i) {
+    var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length || 4, shown = cols * Math.ceil(4 / cols);
+    grid.innerHTML = (open ? big : big.slice(0, shown)).map(function (p, i) {
       var d = day(p.date);
       return '<a class="proof" href="' + p.file + '" target="_blank" rel="noopener" data-i="' + i + '"><img src="' + p.file + '" alt="Payout certificate, ' + fmt(p.amount) + ', ' + d + '" width="' + p.w + '" height="' + p.h + '" loading="lazy"><div class="meta"><b>' + fmt(p.amount) + '</b><span>' + d + '</span>' + (same[p.date + '|' + p.amount] > 1 ? '<small class="acc">' + T(same[p.date + '|' + p.amount] + ' accounts, same day', same[p.date + '|' + p.amount] + ' comptes, même jour') + '</small>' : '') + '</div></a>';
     }).join('');
@@ -2798,7 +2713,8 @@ var TESTIMONIALS = [];
     $('lang').textContent = lang() === 'fr' ? 'EN' : 'FR';
     if (lb.classList.contains('open')) show(cur);
   };
-  more.addEventListener('click', function () { open = !open; render(); if (!open) grid.scrollIntoView({ block: 'nearest' }); });
+  $('pc-all').addEventListener('click', function () { if (!open) { open = true; render(); } });
+  more.addEventListener('click', function () { open = !open; render(); if (!open) document.querySelector('.certs-h').scrollIntoView({ block: 'start' }); });
 
   // Lightbox over the certificates (largest first), with arrows, keys and swipe-free buttons.
   var lb = $('lb'), cur = 0, lastFocus = null;
@@ -2849,14 +2765,6 @@ var TESTIMONIALS = [];
     }, { rootMargin: '-40% 0px -55% 0px' });
     document.querySelectorAll('section[id]').forEach(function (sec) { io.observe(sec); });
   }
-
-  // Trades carousel: arrow buttons scroll one card; disabled at the ends.
-  var track = $('track'), cp = $('car-prev'), cn = $('car-next');
-  var stepW = function () { var c = track.querySelector('.trade'); return c ? c.getBoundingClientRect().width + 16 : 300; };
-  var upd = function () { cp.disabled = track.scrollLeft < 4; cn.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
-  cp.addEventListener('click', function () { track.scrollBy({ left: -stepW() }); });
-  cn.addEventListener('click', function () { track.scrollBy({ left: stepW() }); });
-  track.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 
   // Background: random walks scattered across the page, absorbed at a floor (rose) or a target (blue).
   // Seeded, so the picture never changes; drawn progressively on first load. Colours come from CSS (--p-*).
