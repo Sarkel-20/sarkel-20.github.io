@@ -546,14 +546,14 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
 .wt p, .step p, .how span, .hiw span, .item, .stages span, .bignums > div > span, .stat > span, .proof .meta span, .cmp-row .s, .octfig > span:not(.tag) { font-size: 15.5px; color: #e2ddf0; }
 .strip > div > span, .pc-stats span, .pc-row span { font-size: 14.5px; color: #e2ddf0; }
 
-/* v14e (14/12): computer = text left, payouts card right; phone (< 940 px) = stacked and centred, as in v14 */
+/* v14f (14/12): computer = text left, payouts card right from 820 px; phone / narrow window = stacked and centred */
 .hero { padding-top: clamp(32px, 4.5vw, 64px); }
 .proofcard-wrap { width: 100%; max-width: 640px; text-align: left; }
-@media (min-width: 940px) {
+@media (min-width: 820px) {
   .hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); }
   .hero h1 { font-size: clamp(36px, 3.7vw, 54px); }
 }
-@media (max-width: 939px) {
+@media (max-width: 819px) {
   .hero { justify-items: center; text-align: center; gap: clamp(20px, 3vw, 36px); }
   .hero-main { align-items: center; width: 100%; max-width: 860px; }
   .hero-main .pill { align-self: center; }
