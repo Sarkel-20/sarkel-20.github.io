@@ -558,35 +558,9 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
 .proof .meta .acc { white-space: normal; }
 .certs-h { scroll-margin-top: 76px; }
 
-/* v14c (14/12): the payouts card, wider and bigger, is the page */
+/* v14d (14/12): hero spacing from v14c kept; the card itself back to its v14 size */
 .hero { gap: clamp(20px, 3vw, 36px); }
 .hero h1 { font-size: clamp(32px, 3.9vw, 50px); }
-.proofcard-wrap { max-width: 1120px; padding-top: clamp(64px, 7vw, 104px); }
-.fan { width: min(78%, 760px); right: 3%; }
-.proofcard { padding: clamp(20px, 3.4vw, 44px); gap: clamp(16px, 2vw, 26px); border-color: rgba(175, 150, 255, .6);
-  box-shadow: 0 40px 120px rgba(0, 0, 0, .6), 0 0 90px rgba(139, 108, 255, .28), 0 0 0 1px rgba(255, 255, 255, .05) inset; }
-.pc-lab { font-size: clamp(12px, 1.1vw, 15px); }
-.pc-live { font-size: clamp(12.5px, 1.05vw, 14.5px); }
-.pc-total b { font-size: clamp(54px, 8.4vw, 112px); }
-.pc-total span { font-size: clamp(15px, 1.4vw, 19px); }
-.spark { height: clamp(64px, 9vw, 150px); gap: clamp(4px, .6vw, 8px); }
-.spark-l { font-size: clamp(12px, 1vw, 14px); margin-top: 0; }
-.pc-stats b { font-size: clamp(24px, 3vw, 40px); }
-.pc-stats span { font-size: clamp(13px, 1.15vw, 15.5px); }
-.pc-stats div { padding: clamp(12px, 1.6vw, 20px) clamp(14px, 1.8vw, 22px); border-radius: 16px; }
-.pc-month b { font-size: clamp(28px, 3.2vw, 42px); }
-.pc-month span { font-size: clamp(14px, 1.2vw, 16.5px); }
-.pc-last { font-size: clamp(13px, 1.1vw, 15px); }
-.pc-all { font-size: clamp(14.5px, 1.25vw, 17px); }
-@media (max-width: 939px) { .proofcard-wrap { max-width: none; } }
-/* Wide card: total and monthly bars side by side, then the tiles, then last month and the link */
-@container (min-width: 820px) {
-  .proofcard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 4vw, 56px);
-    grid-template-areas: "top top" "total spark" "total sparkl" "stats stats" "list all"; }
-  .pc-top { grid-area: top; } .pc-total { grid-area: total; align-self: center; }
-  .spark { grid-area: spark; align-self: end; } .spark-l { grid-area: sparkl; }
-  .pc-stats { grid-area: stats; } .pc-list { grid-area: list; } .pc-all { grid-area: all; justify-self: end; align-self: end; }
-}
 </style>
 </head>
 <body>
