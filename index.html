@@ -2670,8 +2670,11 @@ var TESTIMONIALS = [];
   // once; the certificates keep their own amount. Vest certificates are already after its split: counted as shown.
   var SPLIT = { Purdia: 0.9, Lucid: 0.9 };
   var mine = function (p) { return p.amount * (SPLIT[p.firm] || 1); };
+  // 22/12 : paid, but its certificate is not available: counted in the totals, not in the number of certificates.
+  var NO_CERT = [{ date: '2026-12-12', amount: 740.75, firm: 'Lucid' }];
+  var paid = list.concat(NO_CERT);
   var total = 0, months = {}, pre = 0, oct = 0;
-  list.forEach(function (p) {
+  paid.forEach(function (p) {
     var v = mine(p); total += v;
     var m = p.date.slice(0, 7); months[m] = (months[m] || 0) + v;
     if (m < '2026-10') pre += v; else if (m === '2026-10') oct += v;
@@ -2704,7 +2707,7 @@ var TESTIMONIALS = [];
     $('spark-l').innerHTML = mkeys.length ? '<span>' + esc(day(mkeys[0] + '-15', { month: 'short', year: 'numeric' })) + '</span><span>' + esc(day(lastM + '-15', { month: 'short', year: 'numeric' })) + '</span>' : '';
     // Previous calendar month (stable within a month, computed in the visitor's browser) and the latest certificate.
     var now = new Date(), pm = new Date(now.getFullYear(), now.getMonth() - 1, 15), prevM = pm.getFullYear() + '-' + (pm.getMonth() < 9 ? '0' : '') + (pm.getMonth() + 1);
-    var prevN = list.filter(function (p) { return p.date.slice(0, 7) === prevM; }).length;
+    var prevN = paid.filter(function (p) { return p.date.slice(0, 7) === prevM; }).length;
     set('h-mtot', months[prevM] ? fmt(months[prevM]) : '–');
     set('h-mlab', day(prevM + '-15', { month: 'long', year: 'numeric' }) + ' · ' + prevN + ' payout' + (prevN === 1 ? '' : 's'));
     set('h-last', list.length ? T('Latest: ', 'Dernier : ') + fmt(list[0].amount) + ', ' + day(list[0].date) : '–');
