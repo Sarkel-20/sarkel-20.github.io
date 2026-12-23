@@ -248,16 +248,15 @@ h2 .sep { color: rgba(196, 179, 255, .45); -webkit-text-fill-color: rgba(196, 17
 .mchart { --bh: 210px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(4px, 1.2vw, 14px); align-items: end; padding-top: 30px; position: relative; }
 .mc { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; min-width: 0; }
 .mbw { height: var(--bh); width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; border-bottom: 1px solid rgba(175, 150, 255, .25); }
-.mv { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink2); white-space: nowrap; }
+.mv { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink2); white-space: nowrap; }
 .mb { width: min(100%, 58px); height: calc(var(--v) * (var(--bh) - 28px)); min-height: 3px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, rgba(196, 179, 255, .55), rgba(139, 108, 255, .22)); }
 .mc.zero .mb { background: rgba(183, 162, 255, .12); }
 .mc.zero .mv { color: var(--dim); font-weight: 500; }
 .mc.on .mb { background: linear-gradient(180deg, #8fc3ff, #8b6cff); box-shadow: 0 0 34px rgba(110, 120, 255, .55); }
-.mc.on .mv { color: #fff; font-size: 15px; }
+.mc.on .mv { color: #fff; }
 .ml { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .mc.first-on::before { content: ''; position: absolute; left: calc(-1 * clamp(2px, .6vw, 7px)); top: -30px; bottom: 26px; border-left: 1px dashed rgba(143, 195, 255, .7); }
 .mtag { position: absolute; top: -32px; right: calc(100% + clamp(6px, 1vw, 12px)); font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8fc3ff; white-space: nowrap; }
-@media (max-width: 600px) { .mchart { --bh: 170px; } .mv { font-size: 10.5px; } .mc.on .mv { font-size: 12px; } .ml { font-size: 10.5px; } .mb { border-radius: 5px 5px 2px 2px; } }
 .read p + p { color: var(--muted); }
 .octfig { display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; margin-bottom: 4px; border-bottom: 1px solid rgba(175, 150, 255, .18); }
 .octfig b { font-size: clamp(38px, 4vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; background: linear-gradient(90deg, #fff, #8fc3ff); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; margin-top: 6px; }
@@ -564,6 +563,43 @@ main.container::before { content: ''; position: absolute; top: 0; bottom: 0; lef
 .certs-h .more-btn { margin: 0 0 0 auto; padding: 9px 18px; font-size: 14px; }
 .proof .meta .acc { white-space: normal; }
 .certs-h { scroll-margin-top: 76px; }
+
+
+/* ---------- phones and tablets (23/12) ---------- */
+.ml i { display: none; font-style: normal; } .mtag::after { content: ' →'; }
+.pc-stats b { white-space: nowrap; }
+@media (max-width: 899px) {
+  /* monthly bars: one row per month, so the amounts can never overlap */
+  .mchart { display: flex; flex-direction: column; align-items: stretch; gap: 9px; padding-top: 0; }
+  .mc { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 0; }
+  .ml { order: -1; font-size: 14px; color: var(--ink2); } .ml i { display: inline; color: var(--muted); font-size: 12px; }
+  .mbw { height: 22px; flex-direction: row; justify-content: flex-start; gap: 10px; border-bottom: 0; }
+  .mb { order: -1; flex: none; width: max(3px, calc(var(--v) * (100% - 78px))); height: 16px; min-height: 0; border-radius: 3px 7px 7px 3px; background: linear-gradient(90deg, rgba(139, 108, 255, .3), rgba(196, 179, 255, .6)); }
+  .mc.on .mb { height: 20px; background: linear-gradient(90deg, #8b6cff, #8fc3ff); box-shadow: 0 0 20px rgba(110, 120, 255, .4); }
+  .mv { font-size: 14px; } .mc.on .mv { font-size: 15.5px; } .mc.on .ml { color: #fff; font-weight: 700; }
+  .mc.first-on { margin-top: 34px; }
+  .mc.first-on::before { left: 0; right: 0; top: -12px; bottom: auto; border-left: 0; border-top: 1px dashed rgba(143, 195, 255, .7); }
+  .mtag { top: -34px; left: 0; right: auto; font-size: 12px; } .mtag::after { content: ' ↓'; }
+}
+@media (max-width: 600px) {
+  /* payouts card */
+  .pc-stats > div { padding-left: 13px; padding-right: 10px; } .pc-stats b { font-size: clamp(19px, 6vw, 24px); }
+  .pc-all { display: flex; align-items: center; min-height: 44px; margin-bottom: -10px; }
+  /* certificates: title, line, then a full-width button */
+  .certs-h { flex-direction: column; align-items: stretch; gap: 8px; }
+  .certs-h .more-btn { margin: 6px 0 0; justify-content: center; min-height: 46px; align-items: center; font-size: 15px; }
+  .proof .meta span { font-size: 13px; }
+  /* coaching: the sample plan was squeezed by three nested boxes */
+  .offer { padding-left: 14px; padding-right: 14px; }
+  .offer-r { background: none; border: 0; border-top: 1px solid rgba(175, 150, 255, .28); border-radius: 0; padding: 22px 0 0; }
+  .pl-sh { font-size: 11.5px; letter-spacing: .08em; } .pl-stages > div > span { font-size: 11px; letter-spacing: .02em; } .pl-stages > div { padding: 9px 4px; }
+  .pl-acc > div, .pl-line, .pl-rows > div { font-size: 14px; } .pl-kpi span { font-size: 12.5px; } .plan-h small, .pl-stages small, .plan-foot { font-size: 12px; }
+  .plan-f { font-size: 13.5px; }
+  .tag { font-size: 12px; }
+  /* tap targets */
+  .brand { min-height: 44px; }
+  footer { flex-direction: column; align-items: flex-start; gap: 6px; } footer nav { gap: 4px 22px; } footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 
 </style>
 </head>
@@ -2662,7 +2698,6 @@ var TESTIMONIALS = [];
   var T = function (en, fr) { return lang() === 'fr' ? fr : en; };
   var loc = function () { return lang() === 'fr' ? 'fr-FR' : 'en-US'; };
   var fmt = function (v) { var n = Math.round(v).toLocaleString(loc()); return lang() === 'fr' ? n + ' $' : '$' + n; };
-  var fmtK = function (v) { if (v < 1000) return fmt(v); var s = (v / 1000).toFixed(1).replace(/\.0$/, ''); return lang() === 'fr' ? s.replace('.', ',') + ' k$' : '$' + s + 'k'; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var day = function (d, o) { return new Date(d + 'T12:00:00').toLocaleDateString(loc(), o || { month: 'short', day: 'numeric', year: 'numeric' }); };
 
@@ -2720,12 +2755,11 @@ var TESTIMONIALS = [];
       'How to read the totals: payouts received, before eval fees (shown apart, on the card above). Two firms keep a 10% profit split and their certificates show the amount before it: every total and monthly sum here counts only my 90%.',
       'Comment lire les totaux : payouts reçus, avant frais d\'éval (montrés à part, sur la carte ci-dessus). Deux firmes gardent 10 % des gains et leurs certificats affichent le montant avant ce partage : chaque total et chaque somme mensuelle ici ne compte que mes 90 %.'));
     // Monthly bars, every month since the first payout; the model months are highlighted.
-    var narrow = window.matchMedia('(max-width: 600px)').matches;
     $('mchart').innerHTML = mkeys.map(function (k) {
       var v = months[k] || 0, cls = 'mc' + (k >= MODEL ? ' on' : '') + (k === MODEL ? ' first-on' : '') + (v ? '' : ' zero');
-      return '<div class="' + cls + '">' + (k === MODEL ? '<span class="mtag">' + T('The model →', 'Le modèle →') + '</span>' : '') +
-        '<div class="mbw"><span class="mv">' + (v ? (narrow ? fmtK(v) : fmt(v)) : '–') + '</span><span class="mb" style="--v:' + (v / maxM).toFixed(3) + '"></span></div>' +
-        '<span class="ml">' + esc(day(k + '-15', { month: narrow ? 'narrow' : 'short' })) + '</span></div>';
+      return '<div class="' + cls + '">' + (k === MODEL ? '<span class="mtag">' + T('The model', 'Le modèle') + '</span>' : '') +
+        '<div class="mbw"><span class="mv">' + (v ? fmt(v) : '–') + '</span><span class="mb" style="--v:' + (v / maxM).toFixed(3) + '"></span></div>' +
+        '<span class="ml">' + esc(day(k + '-15', { month: 'short' })) + (k.slice(5) === '01' ? '<i> ' + k.slice(0, 4) + '</i>' : '') + '</span></div>';
     }).join('');
     // Certificates: largest first (newest first on ties); the link still opens the file without JS.
     var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length || 4, shown = cols * Math.ceil(4 / cols);
